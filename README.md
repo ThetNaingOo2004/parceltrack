@@ -1,490 +1,503 @@
-\# ParcelTrack — Mini Parcel \& Status Tracker
+# 📦 ParcelTrack — Mini Parcel & Status Tracker
 
+A full-stack parcel management and tracking system designed to simplify parcel registration, delivery status management, and shipment tracking.
 
+Built with **React, TypeScript, FastAPI, PostgreSQL, Redis, and Docker Compose**, ParcelTrack provides a responsive dashboard and RESTful API with validated delivery workflows and Redis-based caching.
 
-A full-stack parcel management and tracking application built with React, TypeScript, FastAPI, PostgreSQL, and Redis. The system allows users to create parcels, track their delivery status, and manage parcel records through a responsive dashboard and REST API.
+---
 
+## 🚀 Features
 
+### Parcel Management
+- Create new parcels with unique tracking numbers.
+- Automatically assign `PENDING` status to new parcels.
+- View parcel records in a structured dashboard.
+- Retrieve detailed parcel information.
+- Prevent duplicate tracking numbers.
+- Validate required fields.
 
-\## Features
+### Delivery Status Management
+- Update parcel delivery statuses.
+- Enforce valid status transitions.
+- Prevent skipping or reversing delivery stages.
+- Support parcel cancellation under defined conditions.
+- Prevent updates to final statuses.
 
+### Search, Filtering & Pagination
+- List parcels with pagination.
+- Filter parcels by delivery status.
+- View individual parcel details.
 
+### Performance & Reliability
+- Redis caching for parcel detail requests.
+- Automatic cache invalidation after parcel updates.
+- PostgreSQL persistent data storage.
+- Database migrations using Alembic.
+- Backend health-check endpoint.
 
-\- Create parcels with unique tracking numbers.
+### User Interface
+- Responsive React dashboard.
+- Parcel creation form.
+- Status indicators.
+- Loading, error, and success feedback.
+- Pagination and status filtering.
 
-\- Automatically assign `PENDING` status to new parcels.
+### Developer Experience
+- RESTful API built with FastAPI.
+- Interactive Swagger documentation.
+- Docker Compose deployment.
+- Backend automated tests using Pytest.
 
-\- View parcel records with pagination.
+---
 
-\- Filter parcels by delivery status.
-
-\- View individual parcel details.
-
-\- Update parcel delivery statuses with transition validation.
-
-\- Prevent duplicate tracking numbers.
-
-\- Cache parcel details using Redis.
-
-\- Automatically invalidate cached details after updates.
-
-\- Interactive API documentation with Swagger UI.
-
-\- Docker Compose deployment.
-
-
-
-\## Technology Stack
-
-
+## 🛠️ Technology Stack
 
 | Layer | Technology |
-
 |---|---|
-
-| Frontend | React, TypeScript, Vite |
-
+| Frontend | React 19 |
+| Programming Language | TypeScript |
+| Build Tool | Vite |
 | Styling | Tailwind CSS v4 |
-
+| Icons | Lucide React |
 | Backend | Python, FastAPI |
-
-| Database | PostgreSQL 17 |
-
-| Cache | Redis 7 |
-
+| Data Validation | Pydantic |
 | ORM | SQLAlchemy |
-
-| Validation | Pydantic |
-
-| Migrations | Alembic |
-
+| Database | PostgreSQL 17 |
+| Cache | Redis 7 |
+| Database Migrations | Alembic |
 | Testing | Pytest, HTTPX |
-
-| Deployment | Docker, Docker Compose |
-
+| Containerization | Docker |
+| Orchestration | Docker Compose |
 | Web Server | Nginx |
 
+---
 
-
-\## Project Structure
-
-
+## 📁 Project Structure
 
 ```text
-
 parceltrack/
-
+│
 ├── backend/
-
 │   ├── app/
-
 │   │   ├── core/
-
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   └── redis.py
+│   │   │
 │   │   ├── models/
-
+│   │   │   ├── __init__.py
+│   │   │   └── parcel.py
+│   │   │
 │   │   ├── schemas/
-
+│   │   │   └── parcel.py
+│   │   │
 │   │   ├── routers/
-
+│   │   │   └── parcels.py
+│   │   │
 │   │   ├── services/
-
-│   │   └── tests/
-
+│   │   │   ├── cache_service.py
+│   │   │   └── parcel_service.py
+│   │   │
+│   │   ├── tests/
+│   │   │   ├── conftest.py
+│   │   │   ├── test_parcels.py
+│   │   │   └── test_status.py
+│   │   │
+│   │   └── main.py
+│   │
 │   ├── migrations/
-
 │   ├── Dockerfile
-
-│   └── requirements.txt
-
+│   ├── requirements.txt
+│   └── alembic.ini
+│
 ├── frontend/
-
+│   ├── public/
 │   ├── src/
-
 │   │   ├── services/
-
-│   │   └── types/
-
+│   │   │   └── api.ts
+│   │   ├── types/
+│   │   │   └── parcel.ts
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.tsx
+│   │
 │   ├── Dockerfile
-
-│   └── nginx.conf
-
+│   ├── nginx.conf
+│   ├── package.json
+│   └── vite.config.ts
+│
 ├── .env.example
-
 ├── .gitignore
-
 ├── docker-compose.yml
-
 └── README.md
-
 ```
 
+---
 
+## ⚙️ Getting Started
 
-\## Getting Started
+### Prerequisites
 
+Make sure you have installed:
 
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- [Git](https://git-scm.com/)
 
-\### Prerequisites
+Docker Desktop should be running before starting the application.
 
-
-
-\- Docker Desktop
-
-\- Docker Compose
-
-\- Git
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the Repository
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-cd parceltrack
-
+git clone https://github.com/ThetNaingOo2004/parceltrack.git
 ```
 
+Navigate into the project:
 
+```bash
+cd parceltrack
+```
 
-\### 2. Configure environment variables
+### 2. Configure Environment Variables
 
+Create your local environment file from the example:
 
-
-Copy the example environment file:
-
-
-
-\*\*Windows CMD:\*\*
+**Windows CMD:**
 
 ```cmd
-
 copy .env.example .env
-
 ```
 
-
-
-\*\*Linux/macOS:\*\*
+**Linux/macOS:**
 
 ```bash
-
 cp .env.example .env
-
 ```
 
+Review the `.env` file and configure the database credentials and application settings as needed.
 
+Do not commit your real `.env` file to GitHub.
 
-Update the environment variables if necessary. Use a secure password for production.
+### 3. Build and Start All Services
 
-
-
-\### 3. Start the application
-
-
+Run:
 
 ```bash
-
 docker compose up --build -d
-
 ```
 
+Docker Compose automatically starts:
 
+1. React frontend
+2. FastAPI backend
+3. PostgreSQL database
+4. Redis cache
 
-Docker Compose starts all four services:
+Database migrations are applied automatically when the backend starts.
 
+### 4. Verify Running Containers
 
+```bash
+docker compose ps
+```
 
-\- React frontend
+Check backend logs:
 
-\- FastAPI backend
+```bash
+docker compose logs backend
+```
 
-\- PostgreSQL database
+Check frontend logs:
 
-\- Redis cache
+```bash
+docker compose logs frontend
+```
 
-
-
-\### 4. Access the application
-
-
+### 5. Access the Application
 
 | Service | URL |
-
 |---|---|
-
-| Frontend Dashboard | http://localhost:5173 |
-
+| ParcelTrack Dashboard | http://localhost:5173 |
 | Backend API | http://localhost:8000 |
-
-| Swagger Documentation | http://localhost:8000/api/docs |
-
-| ReDoc Documentation | http://localhost:8000/api/redoc |
-
+| Swagger API Documentation | http://localhost:8000/api/docs |
+| ReDoc API Documentation | http://localhost:8000/api/redoc |
 | Backend Health Check | http://localhost:8000/health |
 
-
-
-\### 5. Check service status
-
-
+### 6. Stop the Application
 
 ```bash
-
-docker compose ps
-
-```
-
-
-
-\### 6. Stop the application
-
-
-
-```bash
-
 docker compose down
-
 ```
 
+This stops and removes containers while preserving named database volumes.
 
+To remove containers and persistent database data as well:
 
-To stop the containers without deleting persistent database volumes, do not add `-v`.
+```bash
+docker compose down -v
+```
 
+**Warning:** The `-v` option permanently deletes the Compose-managed database and Redis volumes.
 
+---
 
-\## API Endpoints
+## 🔄 Parcel Status Workflow
 
+ParcelTrack enforces a controlled delivery lifecycle.
 
+### Standard Delivery Flow
 
-Base URL: `http://localhost:8000/api/v1`
+```text
+PENDING
+   |
+   v
+PACKED
+   |
+   v
+SHIPPED
+   |
+   v
+DELIVERED
+```
 
+### Cancellation Rules
 
+A parcel can be cancelled only when its current status is:
+
+- `PENDING`
+- `PACKED`
+
+The following statuses are final:
+
+- `DELIVERED`
+- `CANCELLED`
+
+The system rejects invalid transitions, including skipping stages, moving backwards, and updating final statuses.
+
+---
+
+## 🔌 REST API Documentation
+
+**Base URL:**
+
+```text
+http://localhost:8000/api/v1
+```
+
+### Available Endpoints
 
 | Method | Endpoint | Description |
-
 |---|---|---|
+| POST | `/parcels` | Create a new parcel |
+| GET | `/parcels` | Retrieve parcels with pagination |
+| GET | `/parcels/{parcel_id}` | Retrieve parcel details |
+| PATCH | `/parcels/{parcel_id}/status` | Update parcel status |
 
-| POST | `/parcels` | Create a parcel |
+### 1. Create a Parcel
 
-| GET | `/parcels` | List parcels with pagination |
+**POST** `/parcels`
 
-| GET | `/parcels/{parcel\_id}` | Get parcel details |
-
-| PATCH | `/parcels/{parcel\_id}/status` | Update parcel status |
-
-
-
-\### Example: Create a Parcel
-
-
-
-\*\*POST\*\* `/parcels`
-
-
+Request:
 
 ```json
-
 {
-
-&#x20; "tracking\_number": "PKG-2026-001",
-
-&#x20; "sender\_name": "John Smith",
-
-&#x20; "receiver\_name": "Jane Doe",
-
-&#x20; "destination": "Bangkok, Thailand"
-
+  "tracking_number": "PKG-2026-001",
+  "sender_name": "John Smith",
+  "receiver_name": "Jane Doe",
+  "destination": "Bangkok, Thailand"
 }
-
 ```
 
+A successful request creates a parcel with the initial status `PENDING`.
 
+### 2. Retrieve All Parcels
 
-New parcels are automatically assigned the `PENDING` status.
+**GET** `/parcels`
 
+Example:
 
+```text
+GET /api/v1/parcels?page=1&limit=10
+```
 
-\### Example: Update Parcel Status
+### 3. Filter Parcels by Status
 
+**GET** `/parcels`
 
+Example:
 
-\*\*PATCH\*\* `/parcels/{parcel\_id}/status`
+```text
+GET /api/v1/parcels?status=PENDING
+```
 
+Supported statuses:
 
+```text
+PENDING
+PACKED
+SHIPPED
+DELIVERED
+CANCELLED
+```
+
+### 4. Retrieve Parcel Details
+
+**GET** `/parcels/{parcel_id}`
+
+Returns the details of a parcel using its UUID.
+
+### 5. Update Parcel Status
+
+**PATCH** `/parcels/{parcel_id}/status`
+
+Request:
 
 ```json
-
 {
-
-&#x20; "status": "PACKED"
-
+  "status": "PACKED"
 }
-
 ```
 
+The API validates the requested transition before updating the database.
 
+---
 
-\### Example: Filter and Paginate
+## 🗄️ Database Design
 
+ParcelTrack uses PostgreSQL to persist parcel information.
 
+### Parcel Entity
 
-```text
+| Field | Description |
+|---|---|
+| `id` | Unique UUID identifier |
+| `tracking_number` | Unique parcel tracking number |
+| `sender_name` | Parcel sender |
+| `receiver_name` | Parcel receiver |
+| `destination` | Delivery destination |
+| `status` | Current parcel delivery status |
+| `created_at` | Parcel creation timestamp |
+| `updated_at` | Last update timestamp |
 
-GET /parcels?page=1\&limit=10
+### Database Migrations
 
-GET /parcels?status=PENDING
+Alembic manages database schema migrations.
 
-GET /parcels?page=1\&limit=10\&status=SHIPPED
-
-```
-
-
-
-\## Parcel Status Workflow
-
-
-
-The system validates parcel status transitions.
-
-
-
-```text
-
-PENDING → PACKED → SHIPPED → DELIVERED
-
-```
-
-
-
-Cancellation rules:
-
-
-
-\- `CANCELLED` is allowed only from `PENDING` or `PACKED`.
-
-\- `DELIVERED` and `CANCELLED` are final statuses.
-
-\- Skipping or reversing delivery stages is not allowed.
-
-
-
-\## Database and Caching
-
-
-
-\*\*PostgreSQL\*\*
-
-\- Stores parcel information.
-
-\- Enforces unique tracking numbers.
-
-\- Stores parcel status and timestamps.
-
-
-
-\*\*Redis\*\*
-
-\- Caches parcel detail responses.
-
-\- Uses a configurable cache expiration time.
-
-\- Invalidates cached parcel details after status updates.
-
-
-
-\## Testing
-
-
-
-Run backend tests locally:
-
-
+To apply migrations manually:
 
 ```bash
-
 cd backend
-
-python -m pytest app/tests/ -v
-
+alembic upgrade head
 ```
 
+---
 
+## ⚡ Redis Caching
 
-The current backend test suite contains 11 tests covering:
+Redis is used to improve parcel detail retrieval performance.
 
+### Caching Strategy
 
+1. A client requests parcel details.
+2. The backend checks Redis for the parcel's cached data.
+3. If cached data exists, it is returned.
+4. Otherwise, the backend retrieves the parcel from PostgreSQL.
+5. The retrieved data is stored in Redis with a configurable expiration time.
+6. When parcel details are updated, the corresponding cached entry is invalidated.
 
-\- Parcel creation.
+The cache expiration is controlled through the `CACHE_TTL` environment variable.
 
-\- Duplicate tracking number validation.
+---
 
-\- Required field validation.
+## 🧪 Testing
 
-\- Parcel retrieval.
+The backend uses Pytest and FastAPI's TestClient for automated API testing.
 
-\- Missing parcel handling.
+### Run Tests Locally
 
-\- Pagination.
+Navigate to the backend directory:
 
-\- Status filtering.
+```bash
+cd backend
+```
 
-\- Valid status progression.
+Activate the virtual environment if you have one:
 
-\- Invalid status transitions.
+**Windows CMD:**
 
-\- Parcel cancellation.
+```cmd
+venv\Scripts\activate.bat
+```
 
-\- Final status restrictions.
+Install dependencies:
 
+```bash
+python -m pip install -r requirements.txt
+```
 
+Run the tests:
 
-\## Environment Variables
+```bash
+python -m pytest app/tests/ -v
+```
 
+### Test Coverage
 
+The current verified test run passed 11 tests covering:
+
+- Parcel creation.
+- Duplicate tracking number validation.
+- Required field validation.
+- Parcel retrieval.
+- Nonexistent parcel handling.
+- Pagination.
+- Status filtering.
+- Valid status progression.
+- Invalid status transitions.
+- Parcel cancellation.
+- Final status restrictions.
+
+**Latest verified result: 11 passed.**
+
+---
+
+## 🔐 Environment Configuration
+
+The application uses environment variables for configuration.
 
 | Variable | Description |
-
 |---|---|
-
-| `APP\_NAME` | Application name |
-
-| `APP\_ENV` | Application environment |
-
+| `APP_NAME` | Application name |
+| `APP_ENV` | Application environment |
 | `DEBUG` | Debug mode |
+| `POSTGRES_DB` | PostgreSQL database name |
+| `POSTGRES_USER` | PostgreSQL username |
+| `POSTGRES_PASSWORD` | PostgreSQL password |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `REDIS_URL` | Redis connection string |
+| `CACHE_TTL` | Redis cache expiration in seconds |
 
-| `POSTGRES\_DB` | PostgreSQL database |
+See `.env.example` for the configuration template.
 
-| `POSTGRES\_USER` | Database username |
+---
 
-| `POSTGRES\_PASSWORD` | Database password |
+## 👨‍💻 Author
 
-| `DATABASE\_URL` | Database connection URL |
+**Thet Naing Oo**
 
-| `REDIS\_URL` | Redis connection URL |
+- GitHub: [@ThetNaingOo2004](https://github.com/ThetNaingOo2004)
+- Project Repository: [ParcelTrack](https://github.com/ThetNaingOo2004/parceltrack)
 
-| `CACHE\_TTL` | Redis cache expiration in seconds |
+---
 
+## 📄 Assignment
 
+Developed as a technical assignment for **Fakduey Logistics & Digital Platform Co., Ltd.**
 
-\## Author
+**Project:** Mini Parcel & Status Tracker
 
+**Objective:** Build a full-stack parcel management application with a REST API, relational database, caching layer, and containerized deployment.
 
+---
 
-\*\*Thet Naing Oo\*\*
-
-
-
-GitHub: \[Add your GitHub profile](https://github.com/)
-
-
-
-\---
-
-
-
-\*Developed as a Mini Parcel \& Status Tracker technical assignment for Fakduey Logistics \& Digital Platform Co., Ltd.\*
-
+*Built with React, FastAPI, PostgreSQL, Redis, and Docker.*
